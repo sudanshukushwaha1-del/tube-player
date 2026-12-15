@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "TubePlayer",
+    "slug": "tubeplayer",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0F0F0F",
+    "newArchEnabled": false,
+    "android": {
+      "package": "com.stark.tubeplayer",
+      "permissions": ["INTERNET", "WAKE_LOCK"]
+    },
+    "plugins": [
+      ["react-native-video", { "enableAndroidPictureInPicture": true }],
+      "expo-screen-orientation",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ]
+    ]
+  }
+}
