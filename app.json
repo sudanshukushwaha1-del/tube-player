@@ -2,7 +2,7 @@
   "expo": {
     "name": "Tube Player",
     "slug": "tubeplayer",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "icon": "./assets/icon.png",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
@@ -10,6 +10,7 @@
     "newArchEnabled": false,
     "android": {
       "package": "com.stark.tubeplayer",
+      "versionCode": 2,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#111318"
