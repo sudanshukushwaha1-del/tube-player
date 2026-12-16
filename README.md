@@ -1,6 +1,6 @@
 # TubePlayer
 
-A YouTube-style media player for Android: dark `#0F0F0F` UI, red scrubber, filter chips,
+A YouTube-style media player for Android with a custom launcher icon: dark `#0F0F0F` UI, red scrubber, filter chips,
 Up Next queue, offline downloads with auto-resume. Plays local files, direct URLs and HLS/DASH streams.
 
 ## Get the APK (no Android Studio needed)
@@ -23,6 +23,10 @@ Up Next queue, offline downloads with auto-resume. Plays local files, direct URL
 The APK is signed with Expo's default debug key, which is fine for installing on your own phone.
 It is arm64 only (virtually every phone since 2017). To build for old 32-bit phones, remove
 `-PreactNativeArchitectures=arm64-v8a` from the workflow.
+
+The GitHub Actions workflow runs Expo Doctor, generates the Android project, and builds the APK on each push to `main`.
+This verifies the project/build configuration, but does not grant Google Play or Play Protect verification; publishing
+through Google Play requires a production signing key, store listing, and Google's review/verification process.
 
 ## Build locally instead
 

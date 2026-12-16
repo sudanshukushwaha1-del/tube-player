@@ -1,14 +1,19 @@
 {
   "expo": {
-    "name": "TubePlayer",
+    "name": "Tube Player",
     "slug": "tubeplayer",
     "version": "1.0.0",
+    "icon": "./assets/icon.png",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "backgroundColor": "#0F0F0F",
     "newArchEnabled": false,
     "android": {
       "package": "com.stark.tubeplayer",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#111318"
+      },
       "permissions": ["INTERNET", "WAKE_LOCK"]
     },
     "plugins": [
