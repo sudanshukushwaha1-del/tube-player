@@ -1,6 +1,7 @@
 export const MEDIA_EXT = [
-  'mp4', 'mkv', 'webm', 'avi', 'mov', 'flv', 'm4v', 'ts', '3gp', 'hevc', 'h265',
-  'wmv', 'mpg', 'mpeg', 'ogv', 'mp3', 'flac', 'm4a', 'aac', 'ogg', 'wav', 'opus',
+  'mp4', 'mkv', 'webm', 'avi', 'mov', 'flv', 'm4v', 'ts', 'mts', 'm2ts', '3gp', '3g2',
+  'hevc', 'h265', 'wmv', 'mpg', 'mpeg', 'ogv', 'vob', 'mxf', 'divx', 'f4v', 'rm', 'rmvb',
+  'm3u8', 'mpd', 'mp3', 'flac', 'm4a', 'aac', 'ogg', 'oga', 'wav', 'opus', 'amr', 'aiff',
 ];
 
 export function fmtTime(sec: number): string {
@@ -26,7 +27,7 @@ export function fmtSize(bytes?: number): string {
 
 export function extOf(s: string): string {
   const clean = (s || '').split('?')[0].split('#')[0];
-  const m = /\.([a-z0-9]{2,5})$/i.exec(clean);
+  const m = /\.([a-z0-9]{2,8})$/i.exec(clean);
   return m ? m[1].toLowerCase() : '';
 }
 

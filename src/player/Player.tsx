@@ -55,6 +55,7 @@ export default function Player(p: Props) {
   const [buf, setBuf] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [retryKey, setRetryKey] = useState(0);
   const [show, setShow] = useState(true);
   const [dragging, setDragging] = useState(false);
   const [sheet, setSheet] = useState(false);
@@ -213,6 +214,7 @@ export default function Player(p: Props) {
       <View style={[box, { backgroundColor: '#000' }]}>
         <StatusBar hidden={fs} style="light" />
         <Video
+          key={retryKey}
           ref={ref}
           source={src}
           style={StyleSheet.absoluteFill}
@@ -226,13 +228,14 @@ export default function Player(p: Props) {
           onProgress={onProgress}
           onBuffer={({ isBuffering }: any) => setLoading(isBuffering)}
           onEnd={onEnd}
-          onError={(e: any) =>
+          onError={(e: any) => {
+            setLoading(false);
             setError(
               e?.error?.errorString ||
                 e?.error?.localizedDescription ||
                 'This file could not be played on this device (unsupported codec or unreachable URL).'
-            )
-          }
+            );
+          }}
           selectedTextTrack={selectedText}
           selectedAudioTrack={selectedAudio}
           selectedVideoTrack={selectedVideo}
@@ -257,6 +260,14 @@ export default function Player(p: Props) {
           <View style={[styles.center, { backgroundColor: 'rgba(0,0,0,0.8)', padding: 24 }]}>
             <Icon name="error-outline" size={36} color="#fff" />
             <Text style={styles.errText}>{error}</Text>
+            <Pressable
+              onPress={() => { setError(null); setLoading(true); setRetryKey((k) => k + 1); }}
+              style={styles.retryButton}
+              android_ripple={{ color: '#555' }}
+            >
+              <Icon name="refresh" size={18} color="#fff" />
+              <Text style={styles.retryText}>Try again</Text>
+            </Pressable>
           </View>
         )}
 
@@ -398,6 +409,8 @@ const styles = StyleSheet.create({
   miniBtn: { paddingHorizontal: 10 },
   center: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center' },
   errText: { color: '#fff', textAlign: 'center', marginTop: 10, fontSize: 13 },
+  retryButton: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 16, paddingHorizontal: 16, paddingVertical: 10, borderRadius: 22, backgroundColor: '#303030' },
+  retryText: { color: '#fff', fontSize: 14, fontWeight: '600' },
   controls: { ...StyleSheet.absoluteFillObject, justifyContent: 'space-between' },
   dim: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(0,0,0,0.45)' },
   topRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingTop: 10 },

@@ -110,12 +110,15 @@ function Root() {
   const queue = useMemo(() => items.filter((i) => i.id !== currentId), [items, currentId]);
 
   const play = useCallback((it: MediaItem) => {
+    // Flush the old video's most recent position before its keyed player unmounts.
+    if (currentId) savePositions(posRef.current);
     setInfo(null);
     setCurrentId(it.id);
     setMini(false);
-  }, []);
+  }, [currentId]);
 
   const closePlayer = () => {
+    if (currentId) savePositions(posRef.current);
     setFs(false);
     setCurrentId(null);
     setMini(false);
@@ -234,7 +237,7 @@ function Root() {
     if (now - lastSave.current > 5000) {
       lastSave.current = now;
       setPositions({ ...posRef.current });
-      savePositions(posRef.current);
+      savePositions({ ...posRef.current });
     }
   };
 
